@@ -11,7 +11,7 @@ class AppDatabase {
   AppDatabase._();
 
   static const _dbName = 'ghi_long_rvv11.db';
-  static const _dbVersion = 1;
+  static const _dbVersion = 2;
 
   static Database? _instance;
 
@@ -39,6 +39,11 @@ class AppDatabase {
         onCreate: (database, version) async {
           await _createSchema(database);
           await _seedStarterVerses(database, seedJsonOverride);
+        },
+        onUpgrade: (database, oldVersion, newVersion) async {
+          if (oldVersion < 2) {
+            await _syncStarterVerses(database, seedJsonOverride);
+          }
         },
       ),
     );
@@ -119,20 +124,27 @@ class AppDatabase {
     );
   }
 
-  static Future<void> _seedStarterVerses(
-    Database db,
+  static Future<List<MemoryVerse>> _loadStarterVerses(
     String? seedJsonOverride,
   ) async {
     final jsonString = seedJsonOverride ??
         await rootBundle.loadString('assets/data/rvv11_starter_verses.json');
     final decoded = jsonDecode(jsonString) as List<dynamic>;
+    return decoded
+        .map((item) => MemoryVerse.fromSeedJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
+  static Future<void> _seedStarterVerses(
+    Database db,
+    String? seedJsonOverride,
+  ) async {
+    final starterVerses = await _loadStarterVerses(seedJsonOverride);
     final now = DateTime.now();
 
     await db.transaction((txn) async {
       final batch = txn.batch();
-      for (final item in decoded) {
-        final verse =
-            MemoryVerse.fromSeedJson(item as Map<String, dynamic>);
+      for (final verse in starterVerses) {
         batch.insert(
           'verses',
           verse.toDb(),
@@ -142,6 +154,34 @@ class AppDatabase {
           'srs_progress',
           SrsProgress.initial(verse.id, now: now).toDb(),
           conflictAlgorithm: ConflictAlgorithm.ignore,
+        );
+      }
+      await batch.commit(noResult: true);
+    });
+  }
+
+  static Future<void> _syncStarterVerses(
+    Database db,
+    String? seedJsonOverride,
+  ) async {
+    final starterVerses = await _loadStarterVerses(seedJsonOverride);
+
+    await db.transaction((txn) async {
+      final batch = txn.batch();
+      for (final verse in starterVerses) {
+        batch.update(
+          'verses',
+          {
+            'book_code': verse.bookCode,
+            'book_name': verse.bookName,
+            'chapter': verse.chapter,
+            'verse': verse.verse,
+            'text': verse.text,
+            'topic': verse.topic,
+            'testament': verse.testament.code,
+          },
+          where: 'id = ? AND is_custom = 0',
+          whereArgs: [verse.id],
         );
       }
       await batch.commit(noResult: true);

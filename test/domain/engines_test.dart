@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ghi_long_kinh_thanh/domain/engines/fill_blank_engine.dart';
 import 'package:ghi_long_kinh_thanh/domain/engines/first_letter_engine.dart';
@@ -30,7 +33,7 @@ void main() {
 
   group('FirstLetterEngine', () {
     test('completes verse and tracks accuracy with wrong attempts and hints', () {
-      var state = FirstLetterEngine.create('Hãy xin sẽ được; hãy tìm sẽ gặp.');
+      var state = FirstLetterEngine.create('Hãy xin, sẽ được; hãy tìm, sẽ gặp.');
       expect(state.totalWords, 8);
 
       // Gõ sai 1 lần
@@ -80,6 +83,81 @@ void main() {
       expect(puzzle.correctOrder.length, greaterThanOrEqualTo(3));
       expect(puzzle.isCorrect(puzzle.correctOrder), isTrue);
       expect(puzzle.isCorrect(puzzle.shuffledChoices), isFalse);
+    });
+
+    test(
+        'PhraseScrambleEngine roundtrips all 66 RVV11 starter verses without detaching quotes',
+        () async {
+      final rawJson =
+          await File('assets/data/rvv11_starter_verses.json').readAsString();
+      final items = jsonDecode(rawJson) as List<dynamic>;
+      expect(items.length, 66);
+
+      final byId = <String, String>{};
+      final punctOnlyRegex = RegExp(r'^[,.;:!?"“”‘’\x27\s-]+$');
+
+      for (final item in items) {
+        final map = item as Map<String, dynamic>;
+        final id = map['id'] as String;
+        final text = map['text'] as String;
+        byId[id] = text;
+
+        final puzzle = PhraseScrambleEngine.generate(text, seed: 13);
+        final chunks = puzzle.correctOrder;
+        expect(
+          chunks.map((c) => c.text).join(' '),
+          text,
+          reason: 'Roundtrip mismatch on $id',
+        );
+        expect(
+          puzzle.isCorrect(chunks),
+          isTrue,
+          reason: 'isCorrect(correctOrder) failed on $id',
+        );
+        for (final chunk in chunks) {
+          expect(
+            chunk.text.startsWith('’') || chunk.text.startsWith('”'),
+            isFalse,
+            reason: 'Chunk starts with closing quote on $id: "${chunk.text}"',
+          );
+          expect(
+            punctOnlyRegex.hasMatch(chunk.text),
+            isFalse,
+            reason: 'Punctuation-only chunk on $id: "${chunk.text}"',
+          );
+        }
+      }
+
+      // Check the three nested curly-quote RVV11 verses specifically.
+      final mat22Chunks = PhraseScrambleEngine.generate(
+        byId['rvv11_mat_22_37_39']!,
+        seed: 13,
+      ).correctOrder.map((c) => c.text).toList();
+      expect(mat22Chunks.any((c) => c.endsWith('ngươi.’')), isTrue);
+      expect(mat22Chunks.any((c) => c.startsWith('’')), isFalse);
+      expect(mat22Chunks.last.endsWith('mình.’'), isTrue);
+
+      final mat4Chunks = PhraseScrambleEngine.generate(
+        byId['rvv11_mat_4_4']!,
+        seed: 13,
+      ).correctOrder.map((c) => c.text).toList();
+      expect(mat4Chunks.last.endsWith('Trời.’ ”'), isTrue);
+
+      final jer33Chunks = PhraseScrambleEngine.generate(
+        byId['rvv11_jer_33_3']!,
+        seed: 13,
+      ).correctOrder.map((c) => c.text).toList();
+      expect(jer33Chunks.last.endsWith('biết.’'), isTrue);
+
+      // Opening straight quotes after whitespace must stay with next clause.
+      const straightQuoteText = 'A b c d e f. "G h i j k l."';
+      final straightChunks = PhraseScrambleEngine.generate(
+        straightQuoteText,
+        seed: 13,
+      ).correctOrder.map((c) => c.text).toList();
+      expect(straightChunks.join(' '), straightQuoteText);
+      expect(straightChunks.any((c) => c.endsWith('"')), isTrue);
+      expect(straightChunks.any((c) => c.endsWith('. "')), isFalse);
     });
   });
 

@@ -36,22 +36,26 @@ class VerseRepository implements VerseStore {
   @override
   Future<void> upsertVerse(MemoryVerse verse) async {
     await _db.transaction((txn) async {
-      await txn.insert(
+      final values = verse.toDb();
+      final updateValues = Map<String, Object?>.of(values)..remove('id');
+      final updatedCount = await txn.update(
         'verses',
-        verse.toDb(),
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
-      final existing = await txn.query(
-        'srs_progress',
-        where: 'verse_id = ?',
+        updateValues,
+        where: 'id = ?',
         whereArgs: [verse.id],
       );
-      if (existing.isEmpty) {
+      if (updatedCount == 0) {
         await txn.insert(
-          'srs_progress',
-          SrsProgress.initial(verse.id).toDb(),
+          'verses',
+          values,
+          conflictAlgorithm: ConflictAlgorithm.abort,
         );
       }
+      await txn.insert(
+        'srs_progress',
+        SrsProgress.initial(verse.id).toDb(),
+        conflictAlgorithm: ConflictAlgorithm.ignore,
+      );
     });
   }
 

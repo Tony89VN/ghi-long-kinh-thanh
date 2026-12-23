@@ -10,35 +10,109 @@ import 'verse_store.dart';
 
 /// Lưu trữ offline trên trình duyệt (Safari iPhone/iPad & PWA) bằng SharedPreferences/localStorage.
 class WebVerseRepository implements VerseStore {
-  WebVerseRepository(this._prefs);
+  WebVerseRepository(this._prefs, {this.seedJsonOverride});
 
   static const _versesKey = 'ghi_long_web_verses_v1';
   static const _progressKey = 'ghi_long_web_progress_v1';
   static const _sessionsKey = 'ghi_long_web_sessions_v1';
   static const _seededKey = 'ghi_long_web_seeded_v1';
+  static const _seedVersionKey = 'ghi_long_web_seed_version';
+  static const _currentSeedVersion = 2;
 
   final SharedPreferences _prefs;
+  final String? seedJsonOverride;
 
-  Future<void> _ensureSeeded() async {
-    if (_prefs.getBool(_seededKey) == true && _prefs.containsKey(_versesKey)) {
-      return;
+  Future<void>? _seedFuture;
+
+  bool get _isSeedUpToDate =>
+      _prefs.getBool(_seededKey) == true &&
+      _prefs.containsKey(_versesKey) &&
+      (_prefs.getInt(_seedVersionKey) ?? 1) >= _currentSeedVersion;
+
+  Future<void> _ensureSeeded() {
+    if (_isSeedUpToDate) {
+      return Future.value();
     }
-    final jsonString =
-        await rootBundle.loadString('assets/data/rvv11_starter_verses.json');
-    final decoded = jsonDecode(jsonString) as List<dynamic>;
-    final now = DateTime.now();
+    final existing = _seedFuture;
+    if (existing != null) {
+      return existing;
+    }
+    late final Future<void> tracked;
+    tracked = _runSeedOrMigrate().whenComplete(() {
+      if (identical(_seedFuture, tracked)) {
+        _seedFuture = null;
+      }
+    });
+    _seedFuture = tracked;
+    return tracked;
+  }
 
-    final verses = decoded
+  Future<List<MemoryVerse>> _loadStarterVerses() async {
+    final jsonString = seedJsonOverride ??
+        await rootBundle.loadString(
+          'assets/data/rvv11_starter_verses.json',
+          cache: false,
+        );
+    final decoded = jsonDecode(jsonString) as List<dynamic>;
+    return decoded
         .map((e) => MemoryVerse.fromSeedJson(e as Map<String, dynamic>))
         .toList();
-    final progresses = verses
-        .map((v) => SrsProgress.initial(v.id, now: now))
-        .toList();
+  }
 
-    await _saveVerses(verses);
-    await _saveProgresses(progresses);
-    await _saveSessions(const []);
-    await _prefs.setBool(_seededKey, true);
+  Future<void> _runSeedOrMigrate() async {
+    final hasSeeded =
+        _prefs.getBool(_seededKey) == true && _prefs.containsKey(_versesKey);
+    if (!hasSeeded) {
+      final now = DateTime.now();
+      final verses = await _loadStarterVerses();
+      final progresses =
+          verses.map((v) => SrsProgress.initial(v.id, now: now)).toList();
+
+      await _saveVerses(verses);
+      await _saveProgresses(progresses);
+      await _saveSessions(const []);
+      await _prefs.setBool(_seededKey, true);
+      await _prefs.setInt(_seedVersionKey, _currentSeedVersion);
+      return;
+    }
+
+    final currentVersion = _prefs.getInt(_seedVersionKey) ?? 1;
+    if (currentVersion < _currentSeedVersion) {
+      final starterVerses = await _loadStarterVerses();
+      final seedMap = {for (final v in starterVerses) v.id: v};
+      final existingVerses = _readVerses();
+      var changed = false;
+
+      final migrated = existingVerses.map((v) {
+        if (v.isCustom) return v;
+        final seed = seedMap[v.id];
+        if (seed == null) return v;
+        if (v.bookCode == seed.bookCode &&
+            v.bookName == seed.bookName &&
+            v.chapter == seed.chapter &&
+            v.verse == seed.verse &&
+            v.text == seed.text &&
+            v.topic == seed.topic &&
+            v.testament == seed.testament) {
+          return v;
+        }
+        changed = true;
+        return v.copyWith(
+          bookCode: seed.bookCode,
+          bookName: seed.bookName,
+          chapter: seed.chapter,
+          verse: seed.verse,
+          text: seed.text,
+          topic: seed.topic,
+          testament: seed.testament,
+        );
+      }).toList();
+
+      if (changed) {
+        await _saveVerses(migrated);
+      }
+      await _prefs.setInt(_seedVersionKey, _currentSeedVersion);
+    }
   }
 
   List<MemoryVerse> _readVerses() {

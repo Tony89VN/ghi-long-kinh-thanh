@@ -17,6 +17,8 @@ class WebCatalogRepository implements CatalogStore {
 
   final SharedPreferences _prefs;
   List<BibleBook>? _booksCache;
+  Map<String, BibleBook>? _codeLookupCache;
+  Map<String, BibleBook>? _exactLookupCache;
   Map<String, BibleBook>? _bookLookupCache;
   List<CatalogVerse>? _memoryCatalog;
 
@@ -48,6 +50,9 @@ class WebCatalogRepository implements CatalogStore {
     _booksCache = decoded
         .map((e) => BibleBook.fromJson(e as Map<String, dynamic>))
         .toList();
+    _codeLookupCache = null;
+    _exactLookupCache = null;
+    _bookLookupCache = null;
     return _booksCache!;
   }
 
@@ -56,24 +61,33 @@ class WebCatalogRepository implements CatalogStore {
     String rawNameOrCode, {
     String? booksJsonOverride,
   }) async {
-    if (_bookLookupCache == null) {
+    if (_codeLookupCache == null ||
+        _exactLookupCache == null ||
+        _bookLookupCache == null) {
       final books = await loadBooks(booksJsonOverride: booksJsonOverride);
-      final map = <String, BibleBook>{};
+      final codeMap = <String, BibleBook>{};
+      final exactMap = <String, BibleBook>{};
+      final normalizedMap = <String, BibleBook>{};
       for (final book in books) {
-        map[book.code.toLowerCase()] = book;
-        map[VietnameseTextUtils.normalizeBookKey(book.name)] = book;
-        map[VietnameseTextUtils.normalizeBookKey(book.shortName)] = book;
-        for (final alias in book.aliases) {
-          map[VietnameseTextUtils.normalizeBookKey(alias)] = book;
+        codeMap[book.code.toLowerCase()] = book;
+        final names = [book.name, book.shortName, ...book.aliases];
+        for (final entry in names) {
+          exactMap[entry.trim().toLowerCase()] = book;
+          normalizedMap[VietnameseTextUtils.normalizeBookKey(entry)] = book;
         }
       }
-      _bookLookupCache = map;
+      _codeLookupCache = codeMap;
+      _exactLookupCache = exactMap;
+      _bookLookupCache = normalizedMap;
     }
 
     final trimmed = rawNameOrCode.trim();
     if (trimmed.isEmpty) return null;
-    final byCode = _bookLookupCache![trimmed.toLowerCase()];
+    final lower = trimmed.toLowerCase();
+    final byCode = _codeLookupCache![lower];
     if (byCode != null) return byCode;
+    final byExact = _exactLookupCache![lower];
+    if (byExact != null) return byExact;
     return _bookLookupCache![VietnameseTextUtils.normalizeBookKey(trimmed)];
   }
 

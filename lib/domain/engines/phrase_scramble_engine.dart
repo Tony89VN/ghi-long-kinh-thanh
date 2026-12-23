@@ -40,7 +40,8 @@ class PhraseScrambleEngine {
     final rawText = verseText.trim();
 
     // Bước 1: tách thô theo ranh giới dấu phẩy, chấm phẩy, hai chấm, chấm, chấm than, hỏi.
-    final clauseRegex = RegExp(r'[^,.;:!?]+[,.;:!?]*["”]?');
+    final clauseRegex =
+        RegExp(r'[^,.;:!?]+[,.;:!?]*["”’\x27]*(?:\s+[”’])*');
     final initialClauses = clauseRegex
         .allMatches(rawText)
         .map((m) => m.group(0)?.trim() ?? '')
