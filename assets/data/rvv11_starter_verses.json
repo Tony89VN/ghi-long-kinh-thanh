@@ -1,0 +1,662 @@
+[
+  {
+    "id": "rvv11_jhn_3_16",
+    "bookCode": "JHN",
+    "bookName": "Giăng",
+    "chapter": 3,
+    "verse": "16",
+    "text": "Vì Đức Chúa Trời yêu thương thế gian đến nỗi đã ban Con Một của Ngài, hầu cho hễ ai tin Con ấy không bị hư mất mà được sự sống đời đời.",
+    "topic": "Sự Cứu Rỗi & Ân Điển",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_rom_3_23",
+    "bookCode": "ROM",
+    "bookName": "Rô-ma",
+    "chapter": 3,
+    "verse": "23",
+    "text": "Vì mọi người đều đã phạm tội, thiếu mất vinh quang của Đức Chúa Trời.",
+    "topic": "Sự Cứu Rỗi & Ân Điển",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_rom_6_23",
+    "bookCode": "ROM",
+    "bookName": "Rô-ma",
+    "chapter": 6,
+    "verse": "23",
+    "text": "Vì tiền công của tội lỗi là sự chết, nhưng sự ban cho của Đức Chúa Trời là sự sống đời đời trong Đấng Christ Jêsus, Chúa chúng ta.",
+    "topic": "Sự Cứu Rỗi & Ân Điển",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_rom_5_8",
+    "bookCode": "ROM",
+    "bookName": "Rô-ma",
+    "chapter": 5,
+    "verse": "8",
+    "text": "Nhưng Đức Chúa Trời bày tỏ lòng yêu thương của Ngài đối với chúng ta khi chúng ta còn là tội nhân thì Đấng Christ đã chết thay cho chúng ta.",
+    "topic": "Sự Cứu Rỗi & Ân Điển",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_rom_8_1",
+    "bookCode": "ROM",
+    "bookName": "Rô-ma",
+    "chapter": 8,
+    "verse": "1",
+    "text": "Vậy bây giờ, những ai ở trong Đấng Christ Jêsus sẽ không bị kết án nữa.",
+    "topic": "Sự Cứu Rỗi & Ân Điển",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_eph_2_8_9",
+    "bookCode": "EPH",
+    "bookName": "Ê-phê-sô",
+    "chapter": 2,
+    "verse": "8-9",
+    "text": "Vì nhờ ân điển, bởi đức tin mà anh em được cứu; điều nầy không đến từ anh em mà là tặng phẩm của Đức Chúa Trời; cũng không do việc làm để không ai có thể tự hào.",
+    "topic": "Sự Cứu Rỗi & Ân Điển",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_jhn_1_12",
+    "bookCode": "JHN",
+    "bookName": "Giăng",
+    "chapter": 1,
+    "verse": "12",
+    "text": "Nhưng hễ ai tiếp nhận Ngài, tức là tin đến danh Ngài, thì Ngài ban cho quyền trở nên con của Đức Chúa Trời.",
+    "topic": "Sự Cứu Rỗi & Ân Điển",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_jhn_14_6",
+    "bookCode": "JHN",
+    "bookName": "Giăng",
+    "chapter": 14,
+    "verse": "6",
+    "text": "Đức Chúa Jêsus đáp: “Ta là đường đi, chân lý và sự sống. Chẳng bởi Ta thì không ai được đến với Cha.”",
+    "topic": "Sự Cứu Rỗi & Ân Điển",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_2co_5_17",
+    "bookCode": "2CO",
+    "bookName": "II Cô-rinh-tô",
+    "chapter": 5,
+    "verse": "17",
+    "text": "Vậy, nếu ai ở trong Đấng Christ, người ấy là tạo vật mới, những gì cũ đã qua đi, nầy, mọi sự đều trở nên mới.",
+    "topic": "Sự Cứu Rỗi & Ân Điển",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_pro_3_5_6",
+    "bookCode": "PRO",
+    "bookName": "Châm Ngôn",
+    "chapter": 3,
+    "verse": "5-6",
+    "text": "Hãy hết lòng tin cậy Đức Giê-hô-va, Đừng nương cậy nơi sự thông sáng của con. Hãy nhận biết Ngài trong mọi đường lối của con, Chính Ngài sẽ san bằng các nẻo của con.",
+    "topic": "Đức Tin & Tin Cậy",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_heb_11_1",
+    "bookCode": "HEB",
+    "bookName": "Hê-bơ-rơ",
+    "chapter": 11,
+    "verse": "1",
+    "text": "Đức tin là sự xác quyết về những điều mình đang hi vọng, là bằng chứng của những điều mình chẳng xem thấy.",
+    "topic": "Đức Tin & Tin Cậy",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_heb_11_6",
+    "bookCode": "HEB",
+    "bookName": "Hê-bơ-rơ",
+    "chapter": 11,
+    "verse": "6",
+    "text": "Không có đức tin thì không thể nào làm đẹp lòng Đức Chúa Trời; vì người đến gần Đức Chúa Trời phải tin rằng Ngài thực hữu và là Đấng ban thưởng cho những ai tìm kiếm Ngài.",
+    "topic": "Đức Tin & Tin Cậy",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_rom_8_28",
+    "bookCode": "ROM",
+    "bookName": "Rô-ma",
+    "chapter": 8,
+    "verse": "28",
+    "text": "Chúng ta biết rằng mọi sự hiệp lại làm ích cho những ai yêu mến Đức Chúa Trời, tức là cho những người được gọi theo ý định của Ngài.",
+    "topic": "Đức Tin & Tin Cậy",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_jer_29_11",
+    "bookCode": "JER",
+    "bookName": "Giê-rê-mi",
+    "chapter": 29,
+    "verse": "11",
+    "text": "Đức Giê-hô-va phán: “Vì chính Ta biết chương trình mà Ta hoạch định cho các con; đó là chương trình bình an chứ không phải tai họa, để ban cho các con tương lai và hi vọng.”",
+    "topic": "Đức Tin & Tin Cậy",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_psa_23_1",
+    "bookCode": "PSA",
+    "bookName": "Thi Thiên",
+    "chapter": 23,
+    "verse": "1",
+    "text": "Đức Giê-hô-va là Đấng chăn giữ tôi, Tôi sẽ chẳng thiếu thốn gì.",
+    "topic": "Đức Tin & Tin Cậy",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_psa_37_4",
+    "bookCode": "PSA",
+    "bookName": "Thi Thiên",
+    "chapter": 37,
+    "verse": "4",
+    "text": "Hãy tìm thú vui trong Đức Giê-hô-va, Ngài sẽ ban cho con điều lòng con ao ước.",
+    "topic": "Đức Tin & Tin Cậy",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_psa_121_1_2",
+    "bookCode": "PSA",
+    "bookName": "Thi Thiên",
+    "chapter": 121,
+    "verse": "1-2",
+    "text": "Tôi ngước mắt lên trên các núi: Sự tiếp trợ tôi sẽ đến từ đâu? Sự tiếp trợ tôi đến từ Đức Giê-hô-va, Là Đấng dựng nên trời và đất.",
+    "topic": "Đức Tin & Tin Cậy",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_jhn_14_27",
+    "bookCode": "JHN",
+    "bookName": "Giăng",
+    "chapter": 14,
+    "verse": "27",
+    "text": "Ta để sự bình an lại cho các con. Ta ban sự bình an của Ta cho các con. Sự bình an Ta cho các con không giống như thế gian cho. Lòng các con chớ bối rối và đừng sợ hãi.",
+    "topic": "Bình An & Vượt Qua Lo Lắng",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_mat_11_28",
+    "bookCode": "MAT",
+    "bookName": "Ma-thi-ơ",
+    "chapter": 11,
+    "verse": "28",
+    "text": "Hỡi những ai mệt mỏi và gánh nặng, hãy đến với Ta, Ta sẽ cho các ngươi được an nghỉ.",
+    "topic": "Bình An & Vượt Qua Lo Lắng",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_1pe_5_7",
+    "bookCode": "1PE",
+    "bookName": "I Phi-e-rơ",
+    "chapter": 5,
+    "verse": "7",
+    "text": "Hãy trao mọi điều lo lắng mình cho Ngài, vì Ngài luôn chăm sóc anh em.",
+    "topic": "Bình An & Vượt Qua Lo Lắng",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_php_4_6",
+    "bookCode": "PHP",
+    "bookName": "Phi-líp",
+    "chapter": 4,
+    "verse": "6",
+    "text": "Đừng lo lắng gì cả, nhưng trong mọi sự hãy dùng lời cầu nguyện, nài xin cùng sự tạ ơn mà trình dâng những nhu cầu của mình cho Đức Chúa Trời.",
+    "topic": "Bình An & Vượt Qua Lo Lắng",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_php_4_7",
+    "bookCode": "PHP",
+    "bookName": "Phi-líp",
+    "chapter": 4,
+    "verse": "7",
+    "text": "Sự bình an của Đức Chúa Trời, vượt trên mọi sự hiểu biết, sẽ gìn giữ lòng và trí anh em trong Đấng Christ Jêsus.",
+    "topic": "Bình An & Vượt Qua Lo Lắng",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_isa_26_3",
+    "bookCode": "ISA",
+    "bookName": "Ê-sai",
+    "chapter": 26,
+    "verse": "3",
+    "text": "Người nào để tâm trí mình nương cậy nơi Ngài, Thì Ngài sẽ gìn giữ người trong sự bình an trọn vẹn, Vì người tin cậy nơi Ngài.",
+    "topic": "Bình An & Vượt Qua Lo Lắng",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_psa_46_1",
+    "bookCode": "PSA",
+    "bookName": "Thi Thiên",
+    "chapter": 46,
+    "verse": "1",
+    "text": "Đức Chúa Trời là nơi nương náu và sức lực của chúng con, Ngài sẵn sàng giúp đỡ trong cơn gian truân.",
+    "topic": "Bình An & Vượt Qua Lo Lắng",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_psa_91_1",
+    "bookCode": "PSA",
+    "bookName": "Thi Thiên",
+    "chapter": 91,
+    "verse": "1",
+    "text": "Người nào ở nơi kín đáo của Đấng Chí Cao, Sẽ hằng được ở dưới bóng của Đấng Toàn Năng.",
+    "topic": "Bình An & Vượt Qua Lo Lắng",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_php_4_13",
+    "bookCode": "PHP",
+    "bookName": "Phi-líp",
+    "chapter": 4,
+    "verse": "13",
+    "text": "Tôi làm được mọi sự nhờ Đấng ban năng lực cho tôi.",
+    "topic": "Sức Mạnh & Can Đảm",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_isa_41_10",
+    "bookCode": "ISA",
+    "bookName": "Ê-sai",
+    "chapter": 41,
+    "verse": "10",
+    "text": "Đừng sợ vì Ta ở với con, Chớ kinh khiếp vì Ta là Đức Chúa Trời của con! Ta sẽ làm cho con mạnh mẽ; phải, Ta sẽ giúp đỡ con, Dùng tay phải công chính của Ta mà nắm giữ con.",
+    "topic": "Sức Mạnh & Can Đảm",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_jos_1_9",
+    "bookCode": "JOS",
+    "bookName": "Giô-suê",
+    "chapter": 1,
+    "verse": "9",
+    "text": "Chẳng phải Ta đã truyền phán với con sao? Hãy mạnh dạn, can đảm! Chớ run sợ, chớ kinh hãi! Vì Giê-hô-va Đức Chúa Trời của con vẫn ở cùng con trong mọi nơi con đi.",
+    "topic": "Sức Mạnh & Can Đảm",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_isa_40_31",
+    "bookCode": "ISA",
+    "bookName": "Ê-sai",
+    "chapter": 40,
+    "verse": "31",
+    "text": "Nhưng ai trông đợi Đức Giê-hô-va chắc chắn được sức mới, Cất cánh bay cao như chim ưng, Chạy mà không mệt nhọc, Đi mà không mòn mỏi.",
+    "topic": "Sức Mạnh & Can Đảm",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_2ti_1_7",
+    "bookCode": "2TI",
+    "bookName": "II Ti-mô-thê",
+    "chapter": 1,
+    "verse": "7",
+    "text": "Vì Đức Chúa Trời không ban cho chúng ta tinh thần nhút nhát, nhưng tinh thần mạnh mẽ, tình yêu thương và sự tự chủ.",
+    "topic": "Sức Mạnh & Can Đảm",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_psa_27_1",
+    "bookCode": "PSA",
+    "bookName": "Thi Thiên",
+    "chapter": 27,
+    "verse": "1",
+    "text": "Đức Giê-hô-va là ánh sáng và sự cứu rỗi của tôi: Tôi sẽ sợ ai? Đức Giê-hô-va là đồn lũy của đời tôi: Tôi sẽ hãi hùng ai?",
+    "topic": "Sức Mạnh & Can Đảm",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_2co_12_9",
+    "bookCode": "2CO",
+    "bookName": "II Cô-rinh-tô",
+    "chapter": 12,
+    "verse": "9",
+    "text": "Nhưng Chúa phán: “Ân điển Ta đủ cho con rồi, vì sức mạnh của Ta trở nên trọn vẹn trong sự yếu đuối.”",
+    "topic": "Sức Mạnh & Can Đảm",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_deu_31_6",
+    "bookCode": "DEU",
+    "bookName": "Phục Truyền Luật Lệ Ký",
+    "chapter": 31,
+    "verse": "6",
+    "text": "Hãy mạnh mẽ và can đảm! Đừng sợ, chớ kinh hãi trước mặt chúng nó; vì chính Giê-hô-va Đức Chúa Trời anh em đi cùng anh em. Ngài sẽ chẳng lìa anh em, cũng chẳng từ bỏ anh em đâu.",
+    "topic": "Sức Mạnh & Can Đảm",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_1co_13_4_5",
+    "bookCode": "1CO",
+    "bookName": "I Cô-rinh-tô",
+    "chapter": 13,
+    "verse": "4-5",
+    "text": "Tình yêu thương hay nhịn nhục, tình yêu thương hay nhân từ; tình yêu thương không ghen tị, không khoe mình, không kiêu ngạo, không cư xử trái phép, không tìm tư lợi, không nóng giận, không nuôi giận.",
+    "topic": "Tình Yêu Thương & Tha Thứ",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_1co_13_13",
+    "bookCode": "1CO",
+    "bookName": "I Cô-rinh-tô",
+    "chapter": 13,
+    "verse": "13",
+    "text": "Nên bây giờ còn có ba điều nầy: đức tin, hi vọng, tình yêu thương; nhưng điều trọng hơn cả là tình yêu thương.",
+    "topic": "Tình Yêu Thương & Tha Thứ",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_mat_22_37_39",
+    "bookCode": "MAT",
+    "bookName": "Ma-thi-ơ",
+    "chapter": 22,
+    "verse": "37-39",
+    "text": "Hãy hết lòng, hết linh hồn, hết tâm trí mà kính mến Chúa là Đức Chúa Trời con. Ấy là điều răn thứ nhất và lớn hơn cả. Còn điều răn thứ hai cũng giống như vậy: Hãy yêu thương người lân cận như chính mình.",
+    "topic": "Tình Yêu Thương & Tha Thứ",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_eph_4_32",
+    "bookCode": "EPH",
+    "bookName": "Ê-phê-sô",
+    "chapter": 4,
+    "verse": "32",
+    "text": "Hãy ở với nhau cách nhân từ, đầy dẫy lòng thương xót, tha thứ nhau như Đức Chúa Trời đã tha thứ anh em trong Đấng Christ vậy.",
+    "topic": "Tình Yêu Thương & Tha Thứ",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_1jn_1_9",
+    "bookCode": "1JN",
+    "bookName": "I Giăng",
+    "chapter": 1,
+    "verse": "9",
+    "text": "Còn nếu chúng ta xưng tội mình thì Ngài là thành tín, công chính sẽ tha tội cho chúng ta và tẩy sạch chúng ta khỏi mọi điều bất chính.",
+    "topic": "Tình Yêu Thương & Tha Thứ",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_1jn_4_19",
+    "bookCode": "1JN",
+    "bookName": "I Giăng",
+    "chapter": 4,
+    "verse": "19",
+    "text": "Chúng ta yêu thương vì Chúa đã yêu thương chúng ta trước.",
+    "topic": "Tình Yêu Thương & Tha Thứ",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_jhn_13_34",
+    "bookCode": "JHN",
+    "bookName": "Giăng",
+    "chapter": 13,
+    "verse": "34",
+    "text": "Ta ban cho các con một điều răn mới là hãy yêu thương nhau. Như Ta đã yêu thương các con thể nào thì các con cũng hãy yêu thương nhau thể ấy.",
+    "topic": "Tình Yêu Thương & Tha Thứ",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_col_3_13",
+    "bookCode": "COL",
+    "bookName": "Cô-lô-se",
+    "chapter": 3,
+    "verse": "13",
+    "text": "Nếu một người trong anh em có điều gì phàn nàn với người khác thì hãy nhường nhịn nhau và tha thứ nhau; như Chúa đã tha thứ anh em thể nào thì anh em cũng phải tha thứ thể ấy.",
+    "topic": "Tình Yêu Thương & Tha Thứ",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_psa_119_105",
+    "bookCode": "PSA",
+    "bookName": "Thi Thiên",
+    "chapter": 119,
+    "verse": "105",
+    "text": "Lời Chúa là ngọn đèn cho chân con, Ánh sáng cho đường lối con.",
+    "topic": "Lời Chúa & Khôn Ngoan",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_psa_119_11",
+    "bookCode": "PSA",
+    "bookName": "Thi Thiên",
+    "chapter": 119,
+    "verse": "11",
+    "text": "Con giấu lời Chúa trong lòng con Để con không phạm tội cùng Chúa.",
+    "topic": "Lời Chúa & Khôn Ngoan",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_2ti_3_16",
+    "bookCode": "2TI",
+    "bookName": "II Ti-mô-thê",
+    "chapter": 3,
+    "verse": "16",
+    "text": "Cả Kinh Thánh đều được Đức Chúa Trời cảm thúc, có ích cho sự dạy dỗ, khiển trách, sửa trị và huấn luyện trong sự công chính.",
+    "topic": "Lời Chúa & Khôn Ngoan",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_jas_1_5",
+    "bookCode": "JAS",
+    "bookName": "Gia-cơ",
+    "chapter": 1,
+    "verse": "5",
+    "text": "Nếu trong anh em có ai thiếu sự khôn ngoan, hãy cầu xin Đức Chúa Trời là Đấng ban cho mọi người cách rộng rãi, không quở trách, thì sẽ được ban cho.",
+    "topic": "Lời Chúa & Khôn Ngoan",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_jos_1_8",
+    "bookCode": "JOS",
+    "bookName": "Giô-suê",
+    "chapter": 1,
+    "verse": "8",
+    "text": "Quyển sách luật pháp nầy chớ xa miệng con, hãy suy ngẫm ngày và đêm, để cẩn thận làm theo mọi điều đã chép trong đó; vì như vậy, đường lối con mới được hanh thông và con mới thành công.",
+    "topic": "Lời Chúa & Khôn Ngoan",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_pro_1_7",
+    "bookCode": "PRO",
+    "bookName": "Châm Ngôn",
+    "chapter": 1,
+    "verse": "7",
+    "text": "Kính sợ Đức Giê-hô-va là khởi đầu sự tri thức, Còn kẻ ngu dại khinh bỉ sự khôn ngoan và lời khuyên dạy.",
+    "topic": "Lời Chúa & Khôn Ngoan",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_heb_4_12",
+    "bookCode": "HEB",
+    "bookName": "Hê-bơ-rơ",
+    "chapter": 4,
+    "verse": "12",
+    "text": "Vì lời của Đức Chúa Trời là lời sống và linh nghiệm, sắc hơn gươm hai lưỡi, đâm thấu đến nỗi phân chia hồn và linh, khớp và tủy, phán đoán các tư tưởng và ý định trong lòng.",
+    "topic": "Lời Chúa & Khôn Ngoan",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_mat_4_4",
+    "bookCode": "MAT",
+    "bookName": "Ma-thi-ơ",
+    "chapter": 4,
+    "verse": "4",
+    "text": "Đức Chúa Jêsus đáp: “Có lời chép rằng: Loài người sống không chỉ nhờ bánh, nhưng cũng nhờ mọi lời phán ra từ miệng Đức Chúa Trời.”",
+    "topic": "Lời Chúa & Khôn Ngoan",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_1th_5_16_18",
+    "bookCode": "1TH",
+    "bookName": "I Tê-sa-lô-ni-ca",
+    "chapter": 5,
+    "verse": "16-18",
+    "text": "Hãy vui mừng mãi mãi, cầu nguyện không thôi; hãy cảm tạ Chúa trong mọi hoàn cảnh, vì đó là ý muốn của Đức Chúa Trời đối với anh em trong Đấng Christ Jêsus.",
+    "topic": "Cầu Nguyện & Thờ Phượng",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_jer_33_3",
+    "bookCode": "JER",
+    "bookName": "Giê-rê-mi",
+    "chapter": 33,
+    "verse": "3",
+    "text": "Hãy kêu cầu Ta, Ta sẽ trả lời con; Ta sẽ tỏ cho con những việc lớn lao và khó hiểu mà con chưa từng biết.",
+    "topic": "Cầu Nguyện & Thờ Phượng",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_mat_7_7",
+    "bookCode": "MAT",
+    "bookName": "Ma-thi-ơ",
+    "chapter": 7,
+    "verse": "7",
+    "text": "Hãy xin sẽ được; hãy tìm sẽ gặp; hãy gõ cửa sẽ mở cho.",
+    "topic": "Cầu Nguyện & Thờ Phượng",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_jhn_15_7",
+    "bookCode": "JHN",
+    "bookName": "Giăng",
+    "chapter": 15,
+    "verse": "7",
+    "text": "Nếu các con cứ ở trong Ta và những lời Ta cứ ở trong các con, hãy cầu xin bất cứ điều gì các con muốn, các con sẽ được điều đó.",
+    "topic": "Cầu Nguyện & Thờ Phượng",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_jhn_4_24",
+    "bookCode": "JHN",
+    "bookName": "Giăng",
+    "chapter": 4,
+    "verse": "24",
+    "text": "Đức Chúa Trời là Thần linh, nên ai thờ phượng Ngài thì phải lấy tâm linh và chân lý mà thờ phượng.",
+    "topic": "Cầu Nguyện & Thờ Phượng",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_psa_100_4",
+    "bookCode": "PSA",
+    "bookName": "Thi Thiên",
+    "chapter": 100,
+    "verse": "4",
+    "text": "Hãy vào các cổng Ngài với lời cảm tạ, Vào các hành lang Ngài với tiếng ngợi khen! Hãy cảm tạ Ngài và chúc tụng danh Ngài!",
+    "topic": "Cầu Nguyện & Thờ Phượng",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_psa_19_14",
+    "bookCode": "PSA",
+    "bookName": "Thi Thiên",
+    "chapter": 19,
+    "verse": "14",
+    "text": "Cầu xin lời nói của miệng con Và sự suy ngẫm của lòng con Được đẹp ý Ngài, Lạy Đức Giê-hô-va là vầng đá và Đấng Cứu Chuộc con!",
+    "topic": "Cầu Nguyện & Thờ Phượng",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_1jn_5_14",
+    "bookCode": "1JN",
+    "bookName": "I Giăng",
+    "chapter": 5,
+    "verse": "14",
+    "text": "Nầy là sự dạn dĩ chúng ta có ở trước mặt Ngài: Nếu chúng ta cầu xin điều gì theo ý muốn Ngài thì Ngài nghe chúng ta.",
+    "topic": "Cầu Nguyện & Thờ Phượng",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_mat_6_33",
+    "bookCode": "MAT",
+    "bookName": "Ma-thi-ơ",
+    "chapter": 6,
+    "verse": "33",
+    "text": "Nhưng trước hết, hãy tìm kiếm vương quốc Đức Chúa Trời và sự công chính của Ngài, thì Ngài sẽ ban cho các con mọi điều ấy nữa.",
+    "topic": "Sống Đạo & Phục Vụ",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_rom_12_2",
+    "bookCode": "ROM",
+    "bookName": "Rô-ma",
+    "chapter": 12,
+    "verse": "2",
+    "text": "Đừng khuôn rập theo đời nầy, nhưng phải được biến hóa bởi sự đổi mới của tâm trí mình, để phân biệt đâu là ý muốn tốt đẹp, vừa lòng và trọn vẹn của Đức Chúa Trời.",
+    "topic": "Sống Đạo & Phục Vụ",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_col_3_23",
+    "bookCode": "COL",
+    "bookName": "Cô-lô-se",
+    "chapter": 3,
+    "verse": "23",
+    "text": "Khi làm bất cứ việc gì, hãy hết lòng mà làm, như làm cho Chúa chứ không phải làm cho người ta.",
+    "topic": "Sống Đạo & Phục Vụ",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_gal_5_22_23",
+    "bookCode": "GAL",
+    "bookName": "Ga-la-ti",
+    "chapter": 5,
+    "verse": "22-23",
+    "text": "Nhưng bông trái của Thánh Linh là: yêu thương, vui mừng, bình an, nhịn nhục, nhân từ, hiền lành, trung tín, khiêm nhu, tiết độ. Không có luật pháp nào cấm các điều đó.",
+    "topic": "Sống Đạo & Phục Vụ",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_jhn_15_5",
+    "bookCode": "JHN",
+    "bookName": "Giăng",
+    "chapter": 15,
+    "verse": "5",
+    "text": "Ta là cây nho, các con là cành. Ai cứ ở trong Ta, và Ta trong người ấy thì sinh ra nhiều quả, vì ngoài Ta các con không làm gì được.",
+    "topic": "Sống Đạo & Phục Vụ",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_mat_28_19_20",
+    "bookCode": "MAT",
+    "bookName": "Ma-thi-ơ",
+    "chapter": 28,
+    "verse": "19-20",
+    "text": "Vậy, hãy đi khiến muôn dân trở nên môn đồ Ta, hãy nhân danh Đức Chúa Cha, Đức Chúa Con và Đức Thánh Linh làm báp-têm cho họ và dạy họ giữ mọi điều Ta đã truyền cho các con. Và nầy, Ta ở với các con luôn cho đến tận thế.",
+    "topic": "Sống Đạo & Phục Vụ",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_mic_6_8",
+    "bookCode": "MIC",
+    "bookName": "Mi-chê",
+    "chapter": 6,
+    "verse": "8",
+    "text": "Hỡi người, Ngài đã tỏ cho ngươi điều gì là thiện; Cái điều Đức Giê-hô-va đòi hỏi ngươi Há chẳng phải là làm sự công chính, ưa sự nhân từ, Và bước đi cách khiêm nhường với Đức Chúa Trời ngươi sao?",
+    "topic": "Sống Đạo & Phục Vụ",
+    "testament": "OT"
+  },
+  {
+    "id": "rvv11_gal_2_20",
+    "bookCode": "GAL",
+    "bookName": "Ga-la-ti",
+    "chapter": 2,
+    "verse": "20",
+    "text": "Tôi đã bị đóng đinh vào thập tự giá với Đấng Christ, mà tôi sống, không phải là tôi sống nữa, nhưng Đấng Christ sống trong tôi. Nay tôi sống trong xác thịt, tức là tôi sống trong đức tin của Con Đức Chúa Trời, là Đấng đã yêu tôi và phó chính mình Ngài vì tôi.",
+    "topic": "Sống Đạo & Phục Vụ",
+    "testament": "NT"
+  },
+  {
+    "id": "rvv11_eph_2_10",
+    "bookCode": "EPH",
+    "bookName": "Ê-phê-sô",
+    "chapter": 2,
+    "verse": "10",
+    "text": "Vì chúng ta là tác phẩm của Ngài, được tạo dựng trong Đấng Christ Jêsus để làm những việc lành mà Đức Chúa Trời đã chuẩn bị trước cho chúng ta làm.",
+    "topic": "Sống Đạo & Phục Vụ",
+    "testament": "NT"
+  }
+]

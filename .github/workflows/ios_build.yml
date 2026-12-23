@@ -1,0 +1,119 @@
+name: Build iOS/iPadOS (.ipa)
+
+# Hướng dẫn cài đặt (sideload) lên iPhone & iPad KHÔNG cần máy Mac:
+# 1. Vào tab Actions > chọn workflow "Build iOS/iPadOS (.ipa)" > Run workflow.
+# 2. Sau khi chạy xong, tải artifact "GhiLong-unsigned-ipa" (lưu 30 ngày)
+#    và giải nén để lấy file "GhiLong-unsigned.ipa".
+# 3. Cài đặt bằng Sideloadly (Windows/macOS) hoặc AltStore:
+#    - Cắm iPhone/iPad vào máy tính (hoặc dùng cùng Wi-Fi sau lần đầu).
+#    - Mở Sideloadly / AltStore, kéo thả file "GhiLong-unsigned.ipa" vào.
+#    - Đăng nhập Apple ID miễn phí để ký lại và cài đặt ứng dụng.
+#    - Trên iPhone/iPad (iOS/iPadOS 16+): bật Cài đặt > Quyền riêng tư & Bảo mật
+#      > Chế độ nhà phát triển (Developer Mode), sau đó tin cậy chứng chỉ Apple ID
+#      tại Cài đặt > Cài đặt chung > Quản lý VPN & Thiết bị.
+#    - Lưu ý: Apple ID miễn phí cần làm mới chữ ký mỗi 7 ngày (AltStore tự gia hạn
+#      qua Wi-Fi nếu máy tính có chạy AltServer).
+#
+# Ghi chú mở rộng cho TestFlight (signed build):
+# - Khi có tài khoản Apple Developer Program trả phí, thêm một lựa chọn
+#   `signed-testflight` trong `inputs.build_mode` và bổ sung các GitHub Secrets:
+#   IOS_CERTIFICATE_BASE64 (.p12), IOS_CERTIFICATE_PASSWORD,
+#   IOS_PROVISIONING_PROFILE_BASE64 (.mobileprovision), APP_STORE_CONNECT_API_KEY
+#   (hoặc Apple ID / App-Specific Password).
+# - Thay bước `--no-codesign` bằng bước nhập certificate vào keychain tạm,
+#   chạy `flutter build ipa --release --export-options-plist=ios/ExportOptions.plist`,
+#   rồi tải `.ipa` lên TestFlight bằng `xcrun altool` / `apple-actions/upload-testflight-build`
+#   hoặc Fastlane Pilot.
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_mode:
+        description: "Chế độ build iOS/iPadOS"
+        required: false
+        type: choice
+        default: unsigned-ipa
+        options:
+          - unsigned-ipa
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-ios:
+    name: Build Unsigned IPA (macOS)
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Show Flutter & Xcode versions
+        run: |
+          flutter --version
+          xcodebuild -version
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze Dart code
+        run: flutter analyze
+
+      - name: Run tests
+        run: flutter test
+
+      - name: Build iOS release (no codesign)
+        if: inputs.build_mode == 'unsigned-ipa' || inputs.build_mode == ''
+        run: flutter build ios --release --no-codesign
+
+      # Điểm gắn kết cho TestFlight (signed build):
+      # Nếu sau này bật `signed-testflight`, thêm các bước nhập chứng chỉ .p12,
+      # provisioning profile, chạy `flutter build ipa --release --export-options-plist=...`
+      # và upload lên App Store Connect / TestFlight tại đây.
+
+      - name: Package GhiLong-unsigned.ipa
+        if: inputs.build_mode == 'unsigned-ipa' || inputs.build_mode == ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP_PATH="build/ios/iphoneos/Runner.app"
+          OUT_DIR="build/ios/ipa"
+          IPA_NAME="GhiLong-unsigned.ipa"
+
+          if [ ! -d "$APP_PATH" ]; then
+            echo "::error::Không tìm thấy $APP_PATH sau khi build."
+            exit 1
+          fi
+
+          rm -rf "$OUT_DIR"
+          mkdir -p "$OUT_DIR/Payload"
+
+          # Dùng ditto để giữ nguyên symlinks, quyền thực thi và metadata của .app bundle trên macOS.
+          ditto "$APP_PATH" "$OUT_DIR/Payload/Runner.app"
+
+          (
+            cd "$OUT_DIR"
+            zip -r -y "$IPA_NAME" Payload
+          )
+
+          ls -lh "$OUT_DIR/$IPA_NAME"
+
+      - name: Upload unsigned IPA artifact
+        if: inputs.build_mode == 'unsigned-ipa' || inputs.build_mode == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: GhiLong-unsigned-ipa
+          path: build/ios/ipa/GhiLong-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
