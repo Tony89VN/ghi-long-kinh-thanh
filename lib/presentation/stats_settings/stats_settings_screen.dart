@@ -6,9 +6,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/youversion_links.dart';
 import '../../domain/engines/streak_calculator.dart';
 import '../../domain/models/srs_progress.dart';
 import '../../providers/app_providers.dart';
@@ -436,6 +438,45 @@ class _StatsSettingsScreenState extends ConsumerState<StatsSettingsScreen> {
                       ),
                     ),
                     const SizedBox(height: 18),
+
+                    // Liên kết Holy Bible & mẹo giọng đọc
+                    Card(
+                      child: Column(
+                        children: [
+                          ListTile(
+                            leading: Icon(
+                              Icons.headphones_rounded,
+                              color: palette.accent,
+                            ),
+                            title: const Text(
+                              'Kho âm thanh VIE2010 trên Holy Bible',
+                            ),
+                            subtitle: const Text(
+                              'Mở trực tiếp bản thu âm chuẩn YouVersion / Holy Bible (VIE2010).',
+                            ),
+                            trailing: const Icon(Icons.open_in_new_rounded),
+                            onTap: () => launchUrl(
+                              YouVersionLinks.audioCatalogUri(),
+                              mode: LaunchMode.externalApplication,
+                            ),
+                          ),
+                          const Divider(height: 1),
+                          Padding(
+                            padding: const EdgeInsets.all(14),
+                            child: Text(
+                              'Mẹo giọng đọc tự nhiên trên iPhone/iPad (cho chế độ Đọc offline): vào Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt → tải giọng Linh (Nâng cao). '
+                              'Để phát trực tiếp audio của YouVersion bên trong app, cần API App Key và giấy phép bản quyền VIE2010 từ YouVersion Platform.',
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                height: 1.45,
+                                color: palette.textSecondary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
 
                     // Bản quyền & thông tin
                     Card(
