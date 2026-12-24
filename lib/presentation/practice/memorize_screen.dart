@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/widgets/adaptive_two_pane.dart';
 import '../../data/services/tts_service.dart';
 import '../../domain/models/memory_verse.dart';
 import '../../domain/models/srs_progress.dart';
@@ -57,6 +58,7 @@ class _MemorizeScreenState extends ConsumerState<MemorizeScreen> {
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: false,
+      constraints: kAdaptiveSheetConstraints,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -110,6 +112,56 @@ class _MemorizeScreenState extends ConsumerState<MemorizeScreen> {
     final settings = ref.watch(appSettingsProvider);
     final verse = _currentItem.verse;
 
+    final modeSelector = SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (final m in PracticeMode.values)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: ChoiceChip(
+                label: Text(_shortModeLabel(m)),
+                selected: _mode == m,
+                onSelected: (_) => setState(() {
+                  _mode = m;
+                  _sessionStart = DateTime.now();
+                }),
+              ),
+            ),
+        ],
+      ),
+    );
+
+    final practiceView = switch (_mode) {
+      PracticeMode.masking => MaskingPracticeView(
+        verse: verse,
+        fontScale: settings.fontScale,
+        onComplete: _openRatingSheet,
+      ),
+      PracticeMode.firstLetter => FirstLetterPracticeView(
+        verse: verse,
+        fontScale: settings.fontScale,
+        strictMode: settings.strictFirstLetter,
+        onComplete: _openRatingSheet,
+      ),
+      PracticeMode.fillBlank => FillBlankPracticeView(
+        verse: verse,
+        fontScale: settings.fontScale,
+        onComplete: _openRatingSheet,
+      ),
+      PracticeMode.scramble => PhraseScramblePracticeView(
+        verse: verse,
+        fontScale: settings.fontScale,
+        onComplete: _openRatingSheet,
+      ),
+    };
+
+    final copyrightNote = Text(
+      'Bản Truyền Thống Hiệu Đính 2010 (RVV11)',
+      style: TextStyle(fontSize: 12, color: palette.textSecondary),
+      textAlign: TextAlign.center,
+    );
+
     return Scaffold(
       appBar: AppBar(
         title: Column(
@@ -150,73 +202,98 @@ class _MemorizeScreenState extends ConsumerState<MemorizeScreen> {
         ],
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 760),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // Thanh chuyển đổi nhanh 4 chế độ học
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
+        child: AdaptiveTwoPane(
+          breakpoint: 960,
+          startFlex: 4,
+          endFlex: 6,
+          fallback: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 760),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    modeSelector,
+                    const SizedBox(height: 12),
+                    TtsPlayerBar(verse: verse, compact: true),
+                    const SizedBox(height: 16),
+                    practiceView,
+                    const SizedBox(height: 16),
+                    copyrightNote,
+                  ],
+                ),
+              ),
+            ),
+          ),
+          startPane: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'Phương pháp luyện tập',
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: palette.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final m in PracticeMode.values)
+                      ChoiceChip(
+                        label: Text(_shortModeLabel(m)),
+                        selected: _mode == m,
+                        onSelected: (_) => setState(() {
+                          _mode = m;
+                          _sessionStart = DateTime.now();
+                        }),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 18),
+                TtsPlayerBar(verse: verse, compact: false),
+                const SizedBox(height: 16),
+                Card(
+                  color: palette.surfaceMuted,
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        for (final m in PracticeMode.values)
-                          Padding(
-                            padding: const EdgeInsets.only(right: 8),
-                            child: ChoiceChip(
-                              label: Text(_shortModeLabel(m)),
-                              selected: _mode == m,
-                              onSelected: (_) => setState(() {
-                                _mode = m;
-                                _sessionStart = DateTime.now();
-                              }),
-                            ),
+                        Text(
+                          verse.reference,
+                          style: TextStyle(
+                            color: palette.accent,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 15,
                           ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Chủ đề: ${verse.topic}'
+                          '${widget.queue.length > 1 ? ' • Câu ${_currentIndex + 1}/${widget.queue.length}' : ''}',
+                          style: TextStyle(
+                            color: palette.textSecondary,
+                            fontSize: 13,
+                          ),
+                        ),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  TtsPlayerBar(verse: verse, compact: true),
-                  const SizedBox(height: 16),
-                  switch (_mode) {
-                    PracticeMode.masking => MaskingPracticeView(
-                      verse: verse,
-                      fontScale: settings.fontScale,
-                      onComplete: _openRatingSheet,
-                    ),
-                    PracticeMode.firstLetter => FirstLetterPracticeView(
-                      verse: verse,
-                      fontScale: settings.fontScale,
-                      strictMode: settings.strictFirstLetter,
-                      onComplete: _openRatingSheet,
-                    ),
-                    PracticeMode.fillBlank => FillBlankPracticeView(
-                      verse: verse,
-                      fontScale: settings.fontScale,
-                      onComplete: _openRatingSheet,
-                    ),
-                    PracticeMode.scramble => PhraseScramblePracticeView(
-                      verse: verse,
-                      fontScale: settings.fontScale,
-                      onComplete: _openRatingSheet,
-                    ),
-                  },
-                  const SizedBox(height: 16),
-                  Text(
-                    'Bản Truyền Thống Hiệu Đính 2010 (RVV11)',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: palette.textSecondary,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ],
-              ),
+                ),
+                const SizedBox(height: 14),
+                copyrightNote,
+              ],
             ),
+          ),
+          endPane: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+            child: practiceView,
           ),
         ),
       ),

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/widgets/adaptive_two_pane.dart';
 import '../../providers/app_providers.dart';
 import '../home/home_screen.dart';
 import '../library/library_screen.dart';
@@ -42,6 +43,8 @@ class MainShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final selectedIndex = ref.watch(selectedTabProvider);
     final palette = context.palette;
+    final hasHinge = hasVerticalHinge(context);
+    final totalScreenWidth = MediaQuery.sizeOf(context).width;
 
     const screens = [
       HomeScreen(),
@@ -60,7 +63,8 @@ class MainShell extends ConsumerWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final useRail = constraints.maxWidth >= _railBreakpoint;
-        final isExtended = constraints.maxWidth >= _extendedRailBreakpoint;
+        final isExtended =
+            constraints.maxWidth >= _extendedRailBreakpoint && !hasHinge;
 
         return Scaffold(
           body: Row(
@@ -105,6 +109,9 @@ class MainShell extends ConsumerWidget {
                           destinations: [
                             for (final dest in _destinations)
                               NavigationRailDestination(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 4,
+                                ),
                                 icon: Icon(dest.icon),
                                 selectedIcon: Icon(dest.selectedIcon),
                                 label: Text(dest.label),
@@ -123,10 +130,27 @@ class MainShell extends ConsumerWidget {
               else
                 const SizedBox.shrink(),
               Expanded(
-                child: MediaQuery.removePadding(
-                  context: context,
-                  removeLeft: useRail,
-                  child: IndexedStack(index: selectedIndex, children: screens),
+                child: LayoutBuilder(
+                  builder: (context, bodyConstraints) {
+                    final rightSafeArea = MediaQuery.paddingOf(context).right;
+                    final actualOriginX = useRail
+                        ? (totalScreenWidth -
+                                  rightSafeArea -
+                                  bodyConstraints.maxWidth)
+                              .clamp(0.0, totalScreenWidth)
+                        : 0.0;
+                    return MediaQuery.removePadding(
+                      context: context,
+                      removeLeft: useRail,
+                      child: AdaptiveLayoutScope(
+                        originX: actualOriginX,
+                        child: IndexedStack(
+                          index: selectedIndex,
+                          children: screens,
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ),
             ],

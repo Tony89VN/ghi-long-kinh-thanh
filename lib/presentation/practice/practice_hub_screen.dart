@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/widgets/adaptive_two_pane.dart';
 import '../../domain/models/memory_verse.dart';
 import '../../domain/models/study_session.dart';
 import '../../providers/app_providers.dart';
@@ -52,127 +53,152 @@ class PracticeHubScreen extends ConsumerWidget {
       ),
     ];
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Luyện tập')),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 760),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  'Chọn phương pháp luyện tập',
-                  style: Theme.of(context).textTheme.titleMedium
-                      ?.copyWith(fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 10),
-                for (final item in modes)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: Card(
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(18),
-                        onTap: verses.isEmpty
-                            ? null
-                            : () {
-                                final queue = dueVerses.isNotEmpty
-                                    ? dueVerses.take(10).toList()
-                                    : verses.take(10).toList();
-                                Navigator.of(context).push(
-                                  MaterialPageRoute<void>(
-                                    builder: (_) => MemorizeScreen(
-                                      queue: List<VerseWithProgress>.from(
-                                        queue,
-                                      ),
-                                      initialMode: item.mode,
-                                    ),
-                                  ),
-                                );
-                              },
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 48,
-                                height: 48,
-                                decoration: BoxDecoration(
-                                  color: item.bg,
-                                  borderRadius: BorderRadius.circular(14),
-                                ),
-                                child: Icon(item.icon, color: item.fg),
-                              ),
-                              const SizedBox(width: 14),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      item.title,
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.w700,
-                                        fontSize: 16,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 3),
-                                    Text(
-                                      item.subtitle,
-                                      style: TextStyle(
-                                        color: palette.textSecondary,
-                                        fontSize: 13,
-                                        height: 1.35,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Icon(
-                                Icons.chevron_right_rounded,
-                                color: palette.textSecondary,
-                              ),
-                            ],
+    final modesSection = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Chọn phương pháp luyện tập',
+          style: Theme.of(context).textTheme.titleMedium
+              ?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 10),
+        for (final item in modes)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Card(
+              child: InkWell(
+                borderRadius: BorderRadius.circular(18),
+                onTap: verses.isEmpty
+                    ? null
+                    : () {
+                        final queue = dueVerses.isNotEmpty
+                            ? dueVerses.take(10).toList()
+                            : verses.take(10).toList();
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => MemorizeScreen(
+                              queue: List<VerseWithProgress>.from(queue),
+                              initialMode: item.mode,
+                            ),
                           ),
+                        );
+                      },
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 48,
+                        height: 48,
+                        decoration: BoxDecoration(
+                          color: item.bg,
+                          borderRadius: BorderRadius.circular(14),
                         ),
+                        child: Icon(item.icon, color: item.fg),
                       ),
-                    ),
-                  ),
-                const SizedBox(height: 14),
-                Text(
-                  'Luyện theo chủ đề',
-                  style: Theme.of(context).textTheme.titleMedium
-                      ?.copyWith(fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final topic in topics)
-                      ActionChip(
-                        label: Text(topic),
-                        onPressed: () {
-                          final queue = verses
-                              .where((v) => v.verse.topic == topic)
-                              .toList();
-                          if (queue.isEmpty) return;
-                          Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (_) => MemorizeScreen(
-                                queue: queue,
-                                initialMode: PracticeMode.masking,
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              item.title,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 16,
                               ),
                             ),
-                          );
-                        },
+                            const SizedBox(height: 3),
+                            Text(
+                              item.subtitle,
+                              style: TextStyle(
+                                color: palette.textSecondary,
+                                fontSize: 13,
+                                height: 1.35,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                  ],
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        color: palette.textSecondary,
+                      ),
+                    ],
+                  ),
                 ),
-              ],
+              ),
             ),
           ),
+      ],
+    );
+
+    final topicsSection = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Luyện theo chủ đề',
+          style: Theme.of(context).textTheme.titleMedium
+              ?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final topic in topics)
+              ActionChip(
+                label: Text(topic),
+                onPressed: () {
+                  final queue = verses
+                      .where((v) => v.verse.topic == topic)
+                      .toList();
+                  if (queue.isEmpty) return;
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => MemorizeScreen(
+                        queue: queue,
+                        initialMode: PracticeMode.masking,
+                      ),
+                    ),
+                  );
+                },
+              ),
+          ],
+        ),
+      ],
+    );
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Luyện tập')),
+      body: AdaptiveTwoPane(
+        breakpoint: 820,
+        startFlex: 6,
+        endFlex: 5,
+        fallback: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 760),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  modesSection,
+                  const SizedBox(height: 14),
+                  topicsSection,
+                ],
+              ),
+            ),
+          ),
+        ),
+        startPane: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+          child: modesSection,
+        ),
+        endPane: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+          child: topicsSection,
         ),
       ),
     );
